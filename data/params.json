@@ -1,0 +1,6 @@
+{
+  "min_cpm": 15000,
+  "min_samples": 4,
+  "pseudocount": 2.0,
+  "top_n": 5
+}
