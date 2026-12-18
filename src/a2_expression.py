@@ -225,7 +225,14 @@ class ExpressionDataset:
             ValueError: if metadata has no 'sample' column, repeats a sample id, or lacks a
                 sample of the dataset.
         """
-        raise NotImplementedError("TODO: implement with_metadata")
+        if "sample" not in metadata.columns:
+            raise ValueError("metadata must contain a 'sample' column")
+        if metadata["sample"].duplicated().any():
+            raise ValueError("metadata contains duplicate sample IDs")
+        missing = set(self.samples) - set(metadata["sample"])
+        if missing:
+            raise ValueError(f"metadata is missing samples: {sorted(missing)}")
+        return self.table.merge(metadata, on="sample", how="left", validate="one_to_one")
 
     def group_summary(
         self, by: str = "condition", metadata: pd.DataFrame | None = None
@@ -238,7 +245,23 @@ class ExpressionDataset:
         Raises:
             ValueError: if `by` cannot be found.
         """
-        raise NotImplementedError("TODO: implement group_summary")
+        df = self.table
+        if by not in df.columns:
+            if metadata is None:
+                raise ValueError(f"Column '{by}' not found and no metadata provided")
+            df = self.with_metadata(metadata)
+            if by not in df.columns:
+                raise ValueError(f"Column '{by}' not found in metadata")
+
+        grouped = df.groupby(by, sort=True)
+        out = pd.DataFrame({by: list(grouped.groups.keys())})
+
+        for g in self._genes:
+            out[f"{g}_mean"] = grouped[g].mean().to_numpy()
+            out[f"{g}_std"] = grouped[g].std(ddof=1).to_numpy()
+            out[f"{g}_count"] = grouped[g].count().to_numpy()
+
+        return out
 
     def rank_genes(self, top_n: int | None = None) -> pd.DataFrame:
         """Rank genes by |Welch t| (treated versus control), largest first, ties by gene name.
@@ -340,7 +363,10 @@ def counts_to_dataset(counts: pd.DataFrame) -> ExpressionDataset:
 
 def export_ranking(ranking: pd.DataFrame, path, decimals: int = 4) -> Path:
     """Write a ranking table to CSV: numbers rounded to `decimals`, no index, parents created."""
-    raise NotImplementedError("TODO: implement export_ranking")
+    out_path = Path(path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    ranking.round(decimals).to_csv(out_path, index=False)
+    return out_path
 
 
 def load_params(path) -> dict:
