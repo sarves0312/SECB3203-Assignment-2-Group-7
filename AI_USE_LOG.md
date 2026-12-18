@@ -4,11 +4,11 @@
 
 - Course: SECB3203
 - Assessment: Assignment 2
-- Student name: SARVESWARI A/P VASUTHEVAN,
-- Matric no: A24CS0185,
+- Student name: SARVESWARI A/P VASUTHEVAN, AFINA SOLEHA BATRISYIA BINTI MOHD HISAFUDIN
+- Matric no: A24CS0185, A24CS0034
 - Group ID: 7
-- AI level: 1
-- Tools cited: Google (2026). Gemini. Retrieved 18 December 2026 from https://gemini.google.com
+- AI level: 2
+- Tools cited: Google (2026). Gemini. Retrieved 18 December 2026 from https://gemini.google.com, 
 
 ## Declaration (tick exactly one)
 
@@ -30,6 +30,18 @@
 ## Entry 2
 
 - Date: 2026-12-19
+- Tool: Google (2026). Gemini. Retrieved 19 December 2026 from https://gemini.google.com
+- Purpose: code drafting, debugging, and documentation
+- Prompt: guide me step by step what should i do for member 2's tasks (with_metadata, group_summary, export_ranking, tests, README.md, GROUP_CONTRACT.md)
+- Output: Provided Git setup steps, draft implementations for with_metadata, group_summary, and export_ranking, unit test drafts, and template text for README.md.
+- Verified by: Checked all code against the assignment specifications and docstrings, fixed typos/syntax issues (missing imports, `exists()` typo, unclosed Markdown code block), ran `python -m pytest tests/test_a2_expression.py`, and checked style with `ruff check src`.
+- My change: Integrated the code into `src/a2_expression.py`, created `tests/test_a2_expression.py` with my own imports and fixes, and filled in my details, parameters from `data/params.json`, and documentation in `README.md` and `GROUP_CONTRACT.md`.
+- Used in: src/a2_expression.py, tests/test_a2_expression.py, README.md, GROUP_CONTRACT.md
+
+
+## Entry 3
+
+- Date: 2026-12-19
 - Tool: Doubao (2026). Retrieved 19 December 2026 from https://www.doubao.com
 - Purpose: guidance on the assignment, tests, and git steps
 - Prompt: help me understand what my part of the assignment is, what the test should check, how to run it in VS Code, and what commit and push mean and how to do them.
@@ -39,3 +51,8 @@
 - Used in: tests/test_a2_expression.py
 
 <!-- Copy the whole 'Entry' block for each extra interaction: ## Entry 2, ## Entry 3 ... -->
+
+## Group signatures
+
+- Signed: SARVESWARI A/P VASUTHEVAN, A24CS0185, 2026-12-18
+- Signed: AFINA SOLEHA BATRISYIA BINTI MOHD HISAFUDIN, A24CS0034, 2026-12-19

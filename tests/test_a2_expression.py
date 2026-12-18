@@ -1,8 +1,71 @@
-import numpy as np
 import pandas as pd
 import pytest
 
-from a2_expression import ExpressionDataset
+from a2_expression import ExpressionDataset, export_ranking
+
+
+def test_with_metadata_valid_and_extra_rows():
+    df = pd.DataFrame(
+        {"sample": ["S1", "S2"], "condition": ["control", "treated"], "gene_A": [1.0, 2.0]}
+    )
+    ds = ExpressionDataset(df)
+    meta = pd.DataFrame(
+        {"sample": ["S1", "S2", "S3_EXTRA"], "batch": ["B1", "B2", "B3"]}
+    )
+    merged = ds.with_metadata(meta)
+    assert len(merged) == 2
+    assert list(merged["batch"]) == ["B1", "B2"]
+
+
+def test_with_metadata_errors():
+    df = pd.DataFrame(
+        {"sample": ["S1", "S2"], "condition": ["control", "treated"], "gene_A": [1.0, 2.0]}      
+    )
+    ds = ExpressionDataset(df)
+    with pytest.raises(ValueError):
+        ds.with_metadata(pd.DataFrame({"batch": ["B1", "B2"]}))
+    with pytest.raises(ValueError):
+        ds.with_metadata(pd.DataFrame({"sample": ["S1", "S1"], "batch": ["B1", "B2"]}))
+    with pytest.raises(ValueError):
+        ds.with_metadata(pd.DataFrame({"sample": ["S1"], "batch": ["B1"]}))
+
+
+def test_group_summary_condition_and_batch():
+    df = pd.DataFrame(
+        {
+            "sample": ["S1", "S2", "S3", "S4"],
+            "condition": ["treated", "control", "treated", "control"],
+            "gene_A": [10.0, 2.0, 14.0, 4.0],
+        }
+    )
+    ds = ExpressionDataset(df)
+    summary = ds.group_summary("condition")
+    assert list(summary.columns) == ["condition", "gene_A_mean", "gene_A_std", "gene_A_count"]
+    assert list(summary["condition"]) == ["control", "treated"]
+    assert summary.loc[0, "gene_A_mean"] == pytest.approx(3.0)
+    assert summary.loc[1, "gene_A_mean"] == pytest.approx(12.0)
+
+    meta = pd.DataFrame({"sample": ["S1", "S2", "S3", "S4"], "batch": ["B1", "B1", "B2", "B2"]})
+    by_batch = ds.group_summary("batch", meta)
+    assert list(by_batch["batch"]) == ["B1", "B2"]
+
+    with pytest.raises(ValueError):
+        ds.group_summary("nonexistent_col", meta)
+
+
+def test_to_csv_and_export_ranking(tmp_path):
+    df = pd.DataFrame(
+        {"sample": ["S1", "S2"], "condition": ["control", "treated"], "gene_A": [1.0, 2.0]}
+    )
+    ds = ExpressionDataset(df)
+    out_csv = ds.to_csv(tmp_path / "nested" / "table.csv")
+    assert out_csv.exists()
+    assert list(pd.read_csv(out_csv).columns) == ["sample", "condition", "gene_A"]
+
+    ranking = pd.DataFrame({"rank": [1], "gene": ["gene_A"], "t_stat": [1.234567]})
+    out_rank = export_ranking(ranking, tmp_path / "rank" / "r.csv", decimals=2)
+    assert out_rank.exists()
+    assert pd.read_csv(out_rank).loc[0, "t_stat"] == 1.23
 
 
 def _make_dataset(scale: str = "raw") -> ExpressionDataset:
