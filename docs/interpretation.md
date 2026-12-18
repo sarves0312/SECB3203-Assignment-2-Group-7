@@ -21,14 +21,11 @@ List your top three genes from results/ranking_counts.csv with log2_fold_change 
 
 ## 4. A large fold change with few samples
 
-Your counts data have only 4 samples per group. Your top gene has a large log2 fold change.
-What does that tell you, and what does it NOT tell you? Mention (a) how stable a mean of 4 values is, (b) what the t-statistic adds,
-(c) why a p-value and a correction for many genes are not in this toolkit and why that matters, and (d) what you would do next.
+A large log2 fold change from only four samples per group shows that the average expression is higher in one group, but it does not prove a reliable or biologically real difference. With only four values, the group mean is unstable: one outlier or noisy sample can move the mean a lot, and a single large value can inflate the fold change. The t-statistic adds something the fold change misses: it weighs how spread the values are inside each group, so a difference is treated as stronger only when the within-group variation is small. This toolkit reports no p-value and no correction for testing many genes, so we cannot say how likely the ranking is to appear by chance, and genes with small noisy differences can still rise to the top. The next step would be to add more samples per group, check the raw values for outliers, and run a proper test with multiple-testing correction before calling any gene differentially expressed.
 
 ## 5. Two tables, two answers
 
-The cleaned expression table has many more samples per group than the counts table. How should that change how much you trust each ranking?
-
+The cleaned expression table has many more samples per group than the counts table, so its ranking should be trusted more. A mean built from more samples is less affected by any single noisy or outlying sample, and the t-statistic is more stable when group sizes are larger. The counts table, with only a few samples per group, gives a ranking that can swing easily if one sample changes, so its top genes should be treated as leads to check rather than confident results. When the two tables disagree, the expression table with more samples is the stronger signal, but neither should be read as a confirmed finding without further validation.
 ## 6. Limits of this work
 
-Name at least two limits (data, method, code) and one thing a reviewer should NOT conclude from your results.
+One limit is the data: the counts set has only four samples per group and the data are synthetic teaching data, so results do not reflect a real biological study. A second limit is the method: the toolkit computes a fold change and a simple t-statistic but does not produce p-values or correct for testing many genes, and it does not adjust for possible batch effects. A code-related limitation is that some helper methods were still placeholders at this stage, so the full pipeline was not run end to end. A reviewer should NOT conclude that the top-ranked genes are genuinely differentially expressed or that the fold changes are statistically significant; this ranking is only an exploratory first pass.
