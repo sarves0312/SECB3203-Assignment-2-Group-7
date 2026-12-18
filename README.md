@@ -54,6 +54,7 @@ which parts use NumPy and which use pandas.>
 
 | Member | Main contributions | Commits |
 |---|---|---|
+| XU JIALU (X26EC0002) | rank_genes statistics, hand-checked tests, interpretation notes | 1 |
 | <name> | <files or methods> | <number> |
 
 ## AI use

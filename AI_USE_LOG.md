@@ -26,4 +26,16 @@
 - My change: Followed the walkthrough to structure my own work, checked edge cases and test outcomes myself, and refined the final implementation and tests to fit the requirements.
 - Used in: src/a2_expression.py and tests/test_member1.py (walkthrough and step-by-step guidance)
 
+
+## Entry 2
+
+- Date: 2026-12-19
+- Tool: Doubao (2026). Retrieved 19 December 2026 from https://www.doubao.com
+- Purpose: guidance on the assignment, tests, and git steps
+- Prompt: help me understand what my part of the assignment is, what the test should check, how to run it in VS Code, and what commit and push mean and how to do them.
+- Output: Explained my tasks in simple terms, suggested which test cases to try, told me how to run the tests, and walked through the git add, commit, and push steps.
+- Verified by: I ran the tests myself, worked out the expected numbers by hand on a small example, and checked the test file before committing.
+- My change: Wrote my own test file tests/test_a2_expression.py using the suggested cases, and kept the numbers I calculated myself.
+- Used in: tests/test_a2_expression.py
+
 <!-- Copy the whole 'Entry' block for each extra interaction: ## Entry 2, ## Entry 3 ... -->
