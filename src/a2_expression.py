@@ -197,7 +197,11 @@ class ExpressionDataset:
 
     def log2(self, pseudocount: float = 1.0) -> "ExpressionDataset":
         """log2(value + pseudocount). Needs scale 'raw' or 'cpm'; pseudocount must be > 0."""
-        raise NotImplementedError("TODO: implement log2")
+        if self._scale not in ("raw", "cpm"):
+            raise ValueError(f"log2() requires scale 'raw' or 'cpm', got '{self._scale}'")
+        if not pseudocount > 0:
+            raise ValueError("pseudocount must be greater than 0")
+        return self._rebuild(np.log2(self.matrix() + pseudocount), "log2")
 
     def zscore(self) -> "ExpressionDataset":
         """Standardise each gene across samples (population std, ddof=0).
