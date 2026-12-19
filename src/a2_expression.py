@@ -362,8 +362,21 @@ def counts_to_dataset(counts: pd.DataFrame) -> ExpressionDataset:
     Raises:
         ValueError: if the 'gene' column is missing or a gene name does not start with GENE_PREFIX.
     """
-    raise NotImplementedError("TODO: implement counts_to_dataset")
+    if "gene" not in counts.columns:
+        raise ValueError("counts must contain a 'gene' column")
+    names = [str(name) for name in counts["gene"]]
+    bad = [name for name in names if not name.startswith(GENE_PREFIX)]
+    if bad:
+        raise ValueError(f"gene names must start with '{GENE_PREFIX}': {bad}")
+    if len(set(names)) != len(names):
+        raise ValueError("gene names must be unique")
 
+    sample_cols = [col for col in counts.columns if col != "gene"]
+    half = len(sample_cols) // 2
+    table = pd.DataFrame(counts[sample_cols].to_numpy(dtype=float).T, columns=names)
+    table.insert(0, "condition", ["control"] * half + ["treated"] * (len(sample_cols) - half))
+    table.insert(0, "sample", [str(col) for col in sample_cols])
+    return ExpressionDataset(table, scale="raw")
 
 def export_ranking(ranking: pd.DataFrame, path, decimals: int = 4) -> Path:
     """Write a ranking table to CSV: numbers rounded to `decimals`, no index, parents created."""
