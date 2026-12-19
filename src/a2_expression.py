@@ -208,7 +208,16 @@ class ExpressionDataset:
 
         A gene with zero variance becomes all 0.0. ValueError if already scale 'zscore'.
         """
-        raise NotImplementedError("TODO: implement zscore")
+        if self._scale == "zscore":
+            raise ValueError("zscore() cannot be applied to data that is already scale 'zscore'")
+        mat = self.matrix()
+        mean = mat.mean(axis=1, keepdims=True)
+        std = mat.std(axis=1, ddof=0, keepdims=True)
+        # A constant gene has no spread; test the range, not std, to avoid rounding noise.
+        constant = np.ptp(mat, axis=1, keepdims=True) == 0
+        safe_std = np.where(constant, 1.0, std)
+        z = np.where(constant, 0.0, (mat - mean) / safe_std)
+        return self._rebuild(z, "zscore")
 
     def filter_genes(self, min_cpm: float, min_samples: int) -> "ExpressionDataset":
         """Keep genes with CPM >= min_cpm in at least min_samples samples (raw counts needed).
