@@ -227,7 +227,17 @@ class ExpressionDataset:
         Raises:
             ValueError: if min_samples is below 1 or above the number of samples, or no gene passes.
         """
-        raise NotImplementedError("TODO: implement filter_genes")
+        if self._scale != "raw":
+            raise ValueError(f"filter_genes() requires scale 'raw', got '{self._scale}'")
+        if min_samples < 1 or min_samples > len(self):
+            raise ValueError(f"min_samples must be between 1 and {len(self)}, got {min_samples}")
+        passing = (self.cpm().matrix() >= min_cpm).sum(axis=1) >= min_samples
+        if not passing.any():
+            raise ValueError("No gene passes the CPM filter")
+        dropped = [gene for gene, keep in zip(self._genes, passing, strict=True) if not keep]
+        return ExpressionDataset(
+            self.table.drop(columns=dropped), scale="raw", cleaning_log=self._log
+        )
 
     def with_metadata(self, metadata: pd.DataFrame) -> pd.DataFrame:
         """Merge sample metadata onto the table (one row per sample on both sides).
