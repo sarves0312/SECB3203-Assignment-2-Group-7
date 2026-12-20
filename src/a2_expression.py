@@ -328,7 +328,9 @@ class ExpressionDataset:
             lfc = np.log2(mean_t / mean_c)
 
         denom = np.sqrt(var_t / n_t + var_c / n_c)
-        t_stat = np.where(denom == 0, 0.0, (mean_t - mean_c) / denom)
+        t_stat = np.divide(
+            mean_t - mean_c, denom, out=np.zeros_like(denom), where=denom != 0
+        )
 
         rows = []
         for idx, gene in enumerate(self._genes):
