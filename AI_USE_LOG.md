@@ -52,7 +52,51 @@
 
 <!-- Copy the whole 'Entry' block for each extra interaction: ## Entry 2, ## Entry 3 ... -->
 
+- Course: SECB3203
+- Assessment: Assignment 2
+- Student name: MOHAMAD FARHAN BIN MOHAMAD HARIRI
+- Matric no: A24CS0114
+- Group ID: 7
+- AI level: 2
+- Tools cited: Google (2026). Gemini. Retrieved 18 December 2026 from https://gemini.google.com
+
+Here are the updated entries with all dates changed to **19 December 2026** (`2026-12-19`):
+
+## Entry 1
+
+* Date: 2026-12-19
+* Tool: Anthropic (2026). Claude Sonnet 5.5. Retrieved 19 December 2026 from [https://claude.ai](https://claude.ai)
+* Purpose: guidance
+* Prompt: Shared the group task list and my assignment files, asking for guidance on what edge cases and requirements Member 3 still needed to cover.
+* Output: A breakdown of the docstring requirements, hints on handling validation, scale rules, zero-variance genes, and filter errors, and feedback on potential mistakes to watch out for in `src/a2_expression.py`.
+* Verified by: Checked the hints against each method's docstring, ran `python -m pytest` (32 passed) and `python -m ruff check src` [confirm: All checks passed].
+* My change: Wrote and edited `counts_to_dataset`, `log2`, `zscore`, and `filter_genes` in `src/a2_expression.py` myself using the guidance, tested each function, and committed each method separately.
+* Used in: src/a2_expression.py (counts_to_dataset, log2, zscore, filter_genes)
+
+## Entry 2
+
+* Date: 2026-12-19
+* Tool: Anthropic (2026). Claude Sonnet 5.5. Retrieved 19 December 2026 from [https://claude.ai](https://claude.ai)
+* Purpose: hint
+* Prompt: Same conversation as Entry 1; asked for guidance on what edge cases and scenarios should be covered in the Member 3 unit tests (normalisation values, state rules, immutability, filter errors).
+* Output: Suggestions for 12 test scenarios covering `counts_to_dataset`, `cpm`, `log2`, `zscore`, and `filter_genes`, plus tips on designing small tables whose expected values can be verified by hand.
+* Verified by: Ran `python -m pytest` and confirmed all tests pass; [confirm: checked at least one expected value by hand, e.g. the gene_A z-scores or the CPM of sample C1].
+* My change: Wrote the pytest functions myself at the bottom of `tests/test_a2_expression.py`, added the `numpy` and `counts_to_dataset` imports, and verified the expected outputs.
+* Used in: tests/test_a2_expression.py (Member 3 section)
+
+## Entry 3
+
+* Date: 2026-12-19
+* Tool: Anthropic (2026). Claude Sonnet 5.5. Retrieved 19 December 2026 from [https://claude.ai](https://claude.ai)
+* Purpose: error checking
+* Prompt: Asked for step-by-step guidance with file locations, splitting the work into several Git commits, activating the virtual environment, and troubleshooting the pytest import errors and the "ruff not recognized" error.
+* Output: Step-by-step troubleshooting advice for file placement, making separate Git commits, running pytest and ruff from inside the project folder, and resolving the VS Code import squiggle.
+* Verified by: Followed the steps in my own terminal and confirmed pytest and ruff ran correctly.
+* My change: Ran all commands myself, set up the `.venv`, fixed the environment issues, and made the Git commits under my own name.
+* Used in: Project setup and Git workflow (no code copied from this entry)
+
 ## Group signatures
 
 - Signed: SARVESWARI A/P VASUTHEVAN, A24CS0185, 2026-12-18
 - Signed: AFINA SOLEHA BATRISYIA BINTI MOHD HISAFUDIN, A24CS0034, 2026-12-19
+- Signed: MOHAMAD FARHAN BIN MOHAMAD HARIRI, A24CS0114, 2026-12-19
