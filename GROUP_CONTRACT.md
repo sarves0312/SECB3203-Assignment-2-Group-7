@@ -9,7 +9,7 @@ Complete this file in the first week, commit it, and do not delete the headings.
 - Group ID: G07
 - Member 1: SARVESWARI A/P VASUTHEVAN, A24CS0185, coordinator
 - Member 2: AFINA SOLEHA BATRISYIA BINTI MOHD HISAFUDIN, A24CS0034, implementer
-- Member 3: <full name>, <matric number>, <tester>
+- Member 3: MOHAMAD FARHAN BIN MOHAMAD HARIRI, A24CS0114, tester
 - Member 4: XU JIALU, X26EC0002, analyst
 
 ## 2. Roles
@@ -44,5 +44,5 @@ We keep ONE shared AI_USE_LOG.md. Each member logs their own AI prompts and usag
 - Signed: SARVESWARI A/P VASUTHEVAN,A24CS0185,19/12/2026
 - Signed: AFINA SOLEHA BATRISYIA BINTI MOHD HISAFUDIN, A24CS0034, 19/12/2026
 - Signed: MOHAMAD FARHAN BIN MOHAMAD HARIRI, A24CS0114, 19/12/2026
-- Signed:  XU JIALU, X26EC0002, 19/12/2026
+- Signed: XU JIALU, X26EC0002, 19/12/2026
 
