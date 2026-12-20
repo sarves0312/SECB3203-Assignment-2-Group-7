@@ -2,7 +2,7 @@
 
 Run the pipeline on YOUR data first (python src/a2_expression.py data results) and answer from YOUR numbers.
 Write in your own words. Short, precise answers (3 to 6 sentences each) are better than long ones.
-This file is marked by the lecturer. Group ID: <group 7>
+This file is marked by the lecturer. Group ID: <G07>
 
 ## 1. What the cleaning did
 
