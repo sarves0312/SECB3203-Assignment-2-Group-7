@@ -43,6 +43,6 @@ We keep ONE shared AI_USE_LOG.md. Each member logs their own AI prompts and usag
 
 - Signed: SARVESWARI A/P VASUTHEVAN,A24CS0185,19/12/2026
 - Signed: AFINA SOLEHA BATRISYIA BINTI MOHD HISAFUDIN, A24CS0034, 19/12/2026
-- Signed: <full name>, <matric number>, <date>
+- Signed: MOHAMAD FARHAN BIN MOHAMAD HARIRI, A24CS0114, 19/12/2026
 - Signed:  XU JIALU, X26EC0002, 19/12/2026
 
